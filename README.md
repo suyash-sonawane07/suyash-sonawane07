@@ -1,124 +1,147 @@
-<h1 align="center">Hey <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Waving%20Hand.png" height="30px" width="30px"> I'm Suyash Sonawane </h1>
-<h3 align="center">3rd-Year AI & Data Science Student | Software & ML</h3>
+<div align="center">
+
+# Suyash N Sonawane
+
+**Pre-Final Year AI & Data Science Student · Building Reliable, Fail-Closed AI Systems**
+
+Pune, India · Open to Software & AI/ML Engineering Internships
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-suyash--sonawane07-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/suyash-sonawane07/)
+[![Email](https://img.shields.io/badge/Email-suyashsonawane65%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:suyashsonawane65@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-suyash--sonawane07-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/suyash-sonawane07)
+[![Status](https://img.shields.io/badge/Focus-AI%20Safety%20%7C%20Backend%20%7C%20Applied%20ML-238636?style=flat-square)](#what-i-actually-optimize-for)
+
+</div>
+
+---
+
+### Most people ask *"can the model do this?"* I start with *"what breaks when the model is wrong?"*
+
+I'm a 3rd-year B.E. student in **Artificial Intelligence & Data Science** in Pune. Across my projects, there's a recurring theme I care about deeply: **AI is useful only when wrapped in solid software engineering.**
+
+So instead of building thin API wrappers, I like combining **deterministic code, domain rules, and statistical/LLM models** into systems that fail safely, expose their reasoning, and survive untrusted inputs — whether that's redacting sensitive IDs before they reach a cloud LLM, isolating an AI agent's tools from prompt injection, or catching money-laundering rings inside a bank transaction graph.
+
+---
+
+## 🧠 How I Think About Building AI Systems
+
+| Principle | Where It Shows Up |
+| :--- | :--- |
+| **Put trust boundaries in code, not prompts** | In [Attack Arena (`ai-agent-security-fix`)](https://github.com/suyash-sonawane07/ai-agent-security-fix), every limit holds even against a worst-case model that obeys *every* injected instruction. |
+| **Hybrid beats pure ML (and pure rules)** | Rules catch exact, high-stakes patterns fast; ML catches fuzzy context. Used in [PrivacyGate](https://github.com/suyash-sonawane07/PrivacyGate) (Verhoeff/PAN regex + Gemma 4), [FundTrace](https://github.com/suyash-sonawane07/FundTrace) (rules + Isolation Forest + Random Forest), and [Carb Sync](https://github.com/gauravshinde2162006-hash/Carbsync/pull/1) (clinical safety rules + Logistic Regression). |
+| **Fail closed, stay honest about limits** | Explicit `BLOCKED_UNVERIFIED` states, threat models, residual-risk tables, and tests that verify failure modes — not just happy paths. |
+| **Keep the human in the loop on high-cost actions** | Outgoing emails, discounts >10%, PII shares, and clinical decisions all route through explicit human review or approval gates. |
+| **Zero-fluff observability** | Turning black-box checks into visual review tools — interactive attack scoreboards, bounding-box redaction overlays, and directed graph explorers. |
+
+---
+
+## 🚀 Selected Work
+
+### 1. [PrivacyGate](https://github.com/suyash-sonawane07/PrivacyGate) — Local-First PII Shield & Redaction Bridge
+> *Preventing accidental PII leaks before text, images, or PDFs ever leave your machine for a cloud LLM.*
+
+- **Hybrid detection pipeline:** Deterministic heuristics (PAN, Aadhaar Verhoeff checksums, Indian phone numbers, emails, bank accounts) paired with an on-device **Google Gemma 4 E2B** fallback via LM Studio (`127.0.0.1:1234/v1`).
+- **End-to-end defense architecture:** Loopback-only HTTP bridge (`127.0.0.1:8765`) with bearer token auth, origin-locked **Chrome Manifest V3** side-panel extension, Tesseract OCR coordinate normalization, and irreversible pixel redaction + metadata stripping.
+- **Built like a security tool:** Zero disk/telemetry logs, strict fail-closed exit codes (`READY_FOR_MANUAL_APPROVAL`, `REVIEW_REQUIRED`, `BLOCKED_UNVERIFIED`, `INVALID_INPUT`), written `THREAT_MODEL.md`, Apple Silicon validation report, **94 Python tests** (`unittest`), and **20 headless extension tests** (`node --test`).
+- **Next:** Expanding with the **Gemini API & Google Cloud Run** (*Build with Gemini: Pune Metro Edition*).
+
+`Python` · `Chrome MV3` · `Gemma 4` · `Tesseract OCR` · `Security Engineering`
+
+---
+
+### 2. [Attack Arena (`ai-agent-security-fix`)](https://github.com/suyash-sonawane07/ai-agent-security-fix) — Adversarial AI Agent Hardening & Demo
+> *An interactive sandbox showing an AI sales agent get attacked — and proving in code what actually gets through.*
+
+- **Problem:** Hardened a vulnerable AI sales assistant against **5 prompt-injection & data-exfiltration attacks** without breaking 4 everyday workflows.
+- **Key engineering decisions:** Enforced verified account scoping in tools, gated discounts >10% behind manager approval, held all outgoing emails for human sign-off, stripped non-`ibm.com` links/images, and isolated untrusted lead-form text behind a **zero-tool reader** that only emits fixed, validated fields.
+- **Proof over promises:** Tested against `ObedientModel` (a stand-in that blindly obeys *every* `ACTION:` line from any source), then built **Attack Arena** — a local one-page web app (`python -m arena`) that runs preset or custom attacks through the real assistant code with a live scoreboard.
+
+`Python` · `AI Agent Security` · `Prompt Injection Defense` · `pytest`
+
+---
+
+### 3. [FundTrace](https://github.com/suyash-sonawane07/FundTrace) — Graph + ML Bank Fraud Detection Dashboard
+> *Offline-first intelligence platform built for a bank hackathon on tracking fraudulent fund flows.*
+
+- **Graph modeling:** Builds a directed transaction graph in **NetworkX** (PageRank, Betweenness Centrality, Degree Ratios) and renders an interactive workspace via **Pyvis / vis.js**.
+- **Pattern + ML ensemble:** Flags circular layering loops, sub-₹10,000 structuring bursts (24h), dormant account spikes (60+ days), and hub accounts (8+ inbound sources), combining **Rule-Based flags (40%) + Isolation Forest (35%) + Random Forest (25%)** into a 0–100 account risk score.
+- **Analyst experience:** Full Flask dashboard with client-side CSV validation, correlation heatmaps, feature importances, and account-level drilldowns — completely offline-capable.
+
+`Python` · `Flask` · `NetworkX` · `scikit-learn` · `Pandas` · `Pyvis`
+
+---
+
+### 4. [Carb Sync — Backend API](https://github.com/gauravshinde2162006-hash/Carbsync/pull/1) *(Collaborative Hackathon Contribution)*
+> *Explainable Type 1 Diabetes decision-support platform for India — Innovate4Impact AI4SDG 2026.*
+
+- Authored and merged the Dockerized Python backend (`PR #1`, 67 files) for Team Cltr+Alt+Deliv.
+- **Indian Food Carbohydrate Engine:** Estimates mixed Indian dishes (e.g., *Rajma Chawal*, *Masala Dosa*) using curated **ICMR-NIN Indian Food Composition Tables (2017)** rather than Western per-item datasets.
+- **Hybrid Hypoglycemia Risk Engine:** Pairs conservative clinical safety rules with a reproducible `StandardScaler + LogisticRegression` pipeline predicting low-glucose events 30–90 minutes ahead.
+
+`Python` · `Docker` · `scikit-learn` · `REST APIs` · `Healthcare AI`
+
+---
+
+### 5. [Captain-Cool](https://github.com/suyash-sonawane07/Captain-Cool) — Multi-Agent IPL Match Strategist
+> *4 Gemini agents debating live cricket tactics like a broadcast war room.*
+
+- Orchestrates a structured 4-stage pipeline (**Gemini 2.5 Flash**): **Sanjay** (live stats analyst with Google Search grounding) → **Rohit** (proposes one tactical call) → **Bumrah** (devil's advocate critique + alternative) → **Harsha** (final verdict with confidence score).
+- Designed the debating pattern so the system surfaces *trade-offs and uncertainty* instead of a single overconfident answer.
+
+`React 19` · `Vite` · `Gemini 2.5 Flash` · `Multi-Agent Orchestration`
+
+---
+
+### 6. Foundations & Frontend Craft
+- **[cifar10-classification](https://github.com/suyash-sonawane07/cifar10-classification)** — Modular TensorFlow/Keras CNN pipeline (BatchNorm, progressive Dropout, augmentation, confusion matrix & training curves). Custom CNN (`65.3%`, 350K params) benchmarked alongside ResNet18 (`82.1%`, 11M params).
+- **[CosmicHub](https://github.com/suyash-sonawane07/CosmicHub)** — Interactive 3D solar system viewer & calculator built with React, Vite, and Three.js ([Live Demo](https://cosmic-hub-omega.vercel.app)).
+- **[SYNOVIQ](https://github.com/suyash-sonawane07/SYNOVIQ)** — Next.js 15 + TypeScript + Three.js/GSAP web experience ([Live Demo](https://synoviq.vercel.app/index.html)).
+
+---
+
+## 🛠️ Technical Toolbox
+
+| Layer | Technologies I've Shipped With |
+| :--- | :--- |
+| **Languages** | Python, JavaScript, TypeScript, HTML/CSS *(also studying C++, Java, Go)* |
+| **AI / ML & Data** | TensorFlow / Keras, scikit-learn (Isolation Forest, Random Forest, Logistic Regression), NetworkX, Pandas, Google Gemini API, Gemma 4 (on-device), Tesseract OCR |
+| **AI Engineering & Safety** | Multi-agent pipelines, structured JSON outputs, threat modeling, prompt-injection defense, deterministic guardrails, PII redaction |
+| **Backend & Systems** | Flask, REST APIs, Node.js, Chrome Extensions (MV3), Docker, MySQL, Express |
+| **Frontend** | React, Next.js, Vite, Three.js, GSAP, Tailwind CSS |
+| **Tooling & Cloud** | Git & GitHub Actions, pytest / unittest, Postman, Google Cloud (Cloud Run), Vercel |
+
+---
+
+## 🤝 Open Source & What I'm Exploring Next
+
+- **Actively contributing** to open-source and collaborative student engineering builds (starting with the full backend PR on [Carb Sync](https://github.com/gauravshinde2162006-hash/Carbsync/pull/1) and studying real-world codebases like `cal.com` and `autoshorts`).
+- **Currently sharpening:** Data Structures & Algorithms, production backend architecture, adversarial evaluation for LLM agents, and deploying local-first + cloud hybrid AI systems.
+- **Looking for:** **AI/ML Engineering, Backend, or AI Safety internships** where I can ship reliable systems, write real tests, and learn from strong engineers.
+
+---
+
+## 📊 GitHub Activity
 
 <p align="center">
-  <a href="https://komarev.com/ghpvc/?username=suyash-sonawane07">
-    <img src="https://komarev.com/ghpvc/?username=suyash-sonawane07&label=Profile%20views&color=00FFFF&style=flat-square" alt="suyash-sonawane07's profile views" />
-  </a>
+  <img height="165" src="https://github-readme-stats-eight-theta.vercel.app/api?username=suyash-sonawane07&show_icons=true&theme=github_dark&hide_border=true&cache_seconds=7200" alt="Suyash's GitHub Stats" />
+  &nbsp;
+  <img height="165" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=suyash-sonawane07&layout=compact&theme=github_dark&hide_border=true&langs_count=6&cache_seconds=7200" alt="Top Languages" />
 </p>
 
-<img src="https://user-images.githubusercontent.com/74038190/225813708-98b745f2-7d22-48cf-9150-083f1b00d6c9.gif" alt="Banner" width="100%" />
-
-## 📌 About Me
-- Third-year B.E. student in Artificial Intelligence & Data Science
-- Building practical software and machine learning systems
-- Interested in backend development, AI/ML, and real-world applications
-- Currently strengthening DSA, ML fundamentals, and software engineering
-- Based in Pune, India
-
-
-## 🧠 My Focus Areas
-- Artificial Intelligence & Machine Learning
-- Backend Development
-- Software Engineering
-- Data Structures & Algorithms
-- ML Systems
-- Real-world Project Development
-
-
-## 📊 GitHub Stats & Trophies
 <p align="center">
-  <a href="https://github.com/suyash-sonawane07">
-    <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api?username=suyash-sonawane07&cache_seconds=7200&layout=compact&theme=dark&border_radius=10" alt="suyash-sonawane07's GitHub Stats" />
-  </a>
-  <img src="https://streak-stats.demolab.com/?user=suyash-sonawane07&theme=dark&hide_border=true&cache_seconds=86400" alt="suyash-sonawane07's GitHub Streak" width="49%" />
-</p>
-<p align="center">
-  <img src="https://trophy.ryglcloud.net/?username=suyash-sonawane07&theme=dark&no-frame=true&no-bg=true&margin-w=4&cache_seconds=86400" alt="Suyash Sonawane 's GitHub Trophies" />
-</p>
-<p align="center">
-  <img src="/3d-city.gif" alt="3D City View Preview" width="100%" />
+  <img src="https://streak-stats.demolab.com/?user=suyash-sonawane07&theme=github-dark-blue&hide_border=true&cache_seconds=86400" alt="GitHub Streak" />
 </p>
 
+---
 
-## 🛠️ Languages & Tools
+<div align="center">
 
-<h3 align="center">Programming Languages</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" alt="Go" width="40" />
+### Let's Build Something Reliable
 
-</p>
+If you're hiring an intern who thinks about failure modes, writes tests, and enjoys bridging ML with real software — I'd love to talk.
 
-<h3 align="center">Frontend</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="Next.js" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="40" />
+**[LinkedIn](https://www.linkedin.com/in/suyash-sonawane07/)** · **[Email](mailto:suyashsonawane65@gmail.com)** · **[Resume] — *(https://drive.google.com/file/d/1bOeetR_A-inmvLJBgSFYn4mSD0ksc7AG/view?usp=sharing)**(#)
 
-</p>
+> *"Build. Break. Harden. Repeat."*
 
-<h3 align="center">Backend</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" alt="Express.js" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.worldvectorlogo.com/logos/django.svg" alt="Django" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/palletsprojects_flask/palletsprojects_flask-ar21.svg" alt="Flask" width="40" />
-
-</p>
-
-<h3 align="center">Database</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" width="40" />
-
-</p>
-
-<h3 align="center">DevOps & Cloud</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="Google Cloud" width="40" />
-
-</p>
-
-<h3 align="center">Tools</h3>
-<p align="center">
-  <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" alt="VS Code" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="Figma" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman" width="40" />&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/vitejsdev/vitejsdev-icon.svg" alt="Vite" width="40" />
-
-</p>
-<br/>
-<br/>
-<p align="center">
-  <a href="https://github.com/suyash-sonawane07">
-    <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=suyash-sonawane07&langs_count=8&layout=compact&theme=dark&border_radius=10" alt="Top Languages" />
-  </a>
-</p>
-
-![Top language](https://stats.pphat.top/languages?username=suyash-sonawane07)
-<br/>
-
-## 🔗 Connect with Me
-<p align="center">
-  <a href="https://www.linkedin.com/in/suyash-sonawane07/">
-    <img src="https://raw.githubusercontent.com/gauravghongde/social-icons/master/SVG/Color/LinkedIN.svg" alt="LinkedIn" width="40" />
-  </a>&nbsp;&nbsp;
-  <a href="mailto:suyashsonawane65@gmail.com">
-    <img src="https://raw.githubusercontent.com/gauravghongde/social-icons/master/SVG/Color/Gmail.svg" alt="Gmail" width="40" />
-  </a>
-</p>
-
-## 💬 Quote
-> Build. Learn. Iterate.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cyprieng/github-breakout/main/example/dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/cyprieng/github-breakout/main/example/light.svg" />
-  <img alt="Breakout Game" src="https://raw.githubusercontent.com/cyprieng/github-breakout/main/example/light.svg" />
-</picture>
+</div>
