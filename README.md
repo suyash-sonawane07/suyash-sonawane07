@@ -140,7 +140,7 @@ So instead of building thin API wrappers, I like combining **deterministic code,
 
 If you're hiring an intern who thinks about failure modes, writes tests, and enjoys bridging ML with real software — I'd love to talk.
 
-**[LinkedIn](https://www.linkedin.com/in/suyash-sonawane07/)** · **[Email](mailto:suyashsonawane65@gmail.com)** · **[Resume] — *(https://drive.google.com/file/d/1bOeetR_A-inmvLJBgSFYn4mSD0ksc7AG/view?usp=sharing)**(#)
+**[LinkedIn](https://www.linkedin.com/in/suyash-sonawane07/)** · **[Email](mailto:suyashsonawane65@gmail.com)** · **[Resume](https://drive.google.com/file/d/1bOeetR_A-inmvLJBgSFYn4mSD0ksc7AG/view?usp=sharing)**(#)
 
 > *"Build. Break. Harden. Repeat."*
 
